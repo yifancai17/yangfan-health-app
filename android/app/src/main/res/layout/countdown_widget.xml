@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/cd_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_bg_white"
+    android:padding="14dp">
+
+    <!-- Top group (aligned to top), left aligned -->
+    <LinearLayout
+        android:id="@+id/cd_content"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentTop="true"
+        android:layout_alignParentStart="true"
+        android:orientation="vertical"
+        android:gravity="start">
+
+        <!-- Line 1 -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="start"
+            android:maxLines="1"
+            android:singleLine="true"
+            android:text="距下次复诊还有"
+            android:textColor="#FF333333"
+            android:textSize="15sp" />
+
+        <!-- Line 2: "X" big bold dark-green + "天" normal grey, baseline aligned -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:orientation="horizontal"
+            android:baselineAligned="true"
+            android:gravity="start">
+
+            <TextView
+                android:id="@+id/cd_days_num"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="27"
+                android:textColor="#FF2D7D7D"
+                android:textStyle="bold"
+                android:textSize="32sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="2dp"
+                android:text="天"
+                android:textColor="#FF999999"
+                android:textSize="15sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Bottom group (pinned to bottom), left aligned: date on its own line,
+         weekday on a separate line below it. -->
+    <LinearLayout
+        android:id="@+id/cd_bottom"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_alignParentStart="true"
+        android:orientation="vertical"
+        android:gravity="start">
+
+        <!-- Line 3: date -->
+        <TextView
+            android:id="@+id/cd_date"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="start"
+            android:text="2026年7月7日"
+            android:textColor="#FF999999"
+            android:textSize="12sp" />
+
+        <!-- Line 4: weekday -->
+        <TextView
+            android:id="@+id/cd_week"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:gravity="start"
+            android:text="星期二"
+            android:textColor="#FF999999"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+    <!-- No upcoming appointment -->
+    <TextView
+        android:id="@+id/cd_empty"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:text="暂无复诊安排"
+        android:textColor="#FF999999"
+        android:textSize="16sp"
+        android:visibility="gone" />
+</RelativeLayout>

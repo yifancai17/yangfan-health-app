@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Static preview shown in the widget picker. Vector drawables cannot render
+     text, so the layout is represented by shapes: a white rounded card, the
+     title line, a large teal "number" block, and two grey date/weekday lines.
+     On Android 12+, android:previewLayout renders the real layout with text. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="110dp"
+    android:height="110dp"
+    android:viewportWidth="110"
+    android:viewportHeight="110">
+
+    <!-- White rounded card -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M14,0 L96,0 A14,14 0 0 1 110,14 L110,96 A14,14 0 0 1 96,110 L14,110 A14,14 0 0 1 0,96 L0,14 A14,14 0 0 1 14,0 Z" />
+
+    <!-- Line 1: "距下次复诊还有" -->
+    <path
+        android:fillColor="#FF333333"
+        android:pathData="M14,20 h66 v7 h-66 z" />
+
+    <!-- "27天" big teal number block -->
+    <path
+        android:fillColor="#FF2D7D7D"
+        android:pathData="M14,36 h42 v22 h-42 z" />
+
+    <!-- Line 3: date -->
+    <path
+        android:fillColor="#FF999999"
+        android:pathData="M14,84 h58 v6 h-58 z" />
+
+    <!-- Line 4: weekday -->
+    <path
+        android:fillColor="#FF999999"
+        android:pathData="M14,95 h32 v6 h-32 z" />
+</vector>
